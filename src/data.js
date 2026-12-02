@@ -13,6 +13,9 @@
 
 export const TODAY = '2026-11-02';
 
+// ?demo=football swaps this file for data-football.js (see index.html).
+export const DEMO = null;
+
 export const PARTNER = { name: 'הכריש', role: 'השותף העסקי' };
 
 export const STEP = { n: 9, name: 'דף נחיתה בקליק', chapterNo: 3, chapter: 'בניית מותג אישי' };
@@ -256,6 +259,8 @@ export function offerContent(productId) {
     contact: { ...COMMON.contact, title: 'רוצים לבדוק התאמה?', sub: 'שיחה של 20 דקות, בלי התחייבות.' },
   };
 }
+
+export const SEO_DESC = 'ליווי שיווק אישי לעסקי שירות קטנים. אסטרטגיה, קמפיינים ובקרה, בשיטת 90 הימים.';
 
 export const BUSINESS_SECTIONS = ['hero', 'pain', 'band', 'method', 'services', 'about', 'testimonials', 'faq', 'contact'];
 export const OFFER_SECTIONS = ['hero', 'pain', 'band', 'offer', 'process', 'about', 'testimonials', 'faq', 'contact'];

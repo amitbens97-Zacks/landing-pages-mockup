@@ -14,11 +14,11 @@ import { Opening, DataScreen, TemplateScreen, Wait, Done } from './screens.js';
 import { PagesView, NewPage } from './pages.js';
 import { DevPanel } from './devnotes.js';
 import { initialPages, makePage, checksOf } from './state.js';
-import { STEP, PARTS, PRODUCTS, pageUrl, GENDER } from './data.js';
+import { STEP, PARTS, PRODUCTS, pageUrl, GENDER, DEMO } from './data.js';
 import { EMBED, IS_PHONE, readView, saveView, writeHandoff, takeHandoff, applyPhoneViewport, ViewToggle, PhonePreview } from './viewswitch.js';
 
 // One saved state per demo user (the texts and the photo follow the user's gender).
-const STORE = `flowbiz-lp-pages-v5-${GENDER}`;
+const STORE = `flowbiz-lp-pages-v5-${GENDER}${DEMO ? `-${DEMO}` : ''}`;
 const params = new URLSearchParams(location.search);
 const STEP_SCREENS = ['opening', 'data', 'template', 'wait', 'editor', 'done'];
 const PART_OF = { opening: 0, data: 0, template: 1, wait: 1, editor: 2, done: 3 };
@@ -84,6 +84,7 @@ function App({ view: shellView, onViewChange }) {
     else q.set('view', route.view);
     if (route.view === 'edit') q.set('page', route.pageId);
     if (EMBED) q.set('embed', '1');
+    if (DEMO) q.set('demo', DEMO);
     history.replaceState(null, '', `${location.pathname}?${q}`);
     setUnread(true);
   }, [route.view, route.screen, route.pageId]);

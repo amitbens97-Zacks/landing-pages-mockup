@@ -1,5 +1,5 @@
 // Pages, their defaults, and the message check ("בדיקת מסר").
-import { BRAND, USER, PRODUCTS, businessContent, offerContent, BUSINESS_SECTIONS, OFFER_SECTIONS, RECOMMENDED_TEMPLATE, PAGE_STATS, DEFAULT_BG } from './data.js';
+import { BRAND, USER, PRODUCTS, businessContent, offerContent, BUSINESS_SECTIONS, OFFER_SECTIONS, RECOMMENDED_TEMPLATE, PAGE_STATS, DEFAULT_BG, SEO_DESC } from './data.js';
 import { getPath } from './page.js';
 
 let seq = 0;
@@ -22,7 +22,7 @@ export function makePage(kind, productId, template = RECOMMENDED_TEMPLATE) {
     bg: DEFAULT_BG[business ? 'business' : productId] || 'meeting',
     status: 'draft',
     seo: business
-      ? { title: `${USER.business} · ${USER.fullName}`, desc: 'ליווי שיווק אישי לעסקי שירות קטנים. אסטרטגיה, קמפיינים ובקרה, בשיטת 90 הימים.' }
+      ? { title: `${USER.business} · ${USER.fullName}`, desc: SEO_DESC }
       : { title: `${p.name} · ${USER.business}`, desc: offerContent(productId).hero.sub },
     notify: true,
     stats: PAGE_STATS[business ? 'business' : productId] || { views: 0, leads: 0, trend: [0, 0, 0, 0, 0, 0, 0] },
@@ -32,7 +32,7 @@ export function makePage(kind, productId, template = RECOMMENDED_TEMPLATE) {
 export function initialPages() {
   const main = { ...makePage('business'), status: 'live' };
   const p1 = { ...makePage('offer', 'p1'), status: 'live' };
-  const p2 = { ...makePage('offer', 'p2'), status: 'draft', stats: { views: 0, leads: 0, trend: [0, 0, 0, 0, 0, 0, 0] } };
+  const p2 = { ...makePage('offer', PRODUCTS[1].id), status: 'draft', stats: { views: 0, leads: 0, trend: [0, 0, 0, 0, 0, 0, 0] } };
   return [main, p1, p2];
 }
 
