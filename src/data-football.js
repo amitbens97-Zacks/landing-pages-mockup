@@ -17,12 +17,12 @@ export const USER = {
   gender: 'm',
   firstName: 'יואב',
   fullName: 'יואב רז',
-  slug: 'beitakadima',
+  slug: 'numberone',
   email: 'yoav@example.co.il',
   role: 'מאמן כדורגל אישי לילדים בני 9-13',
   photo: PHOTO('photo-1507003211169-0a1dd7228f2d'),
-  business: 'בעיטה קדימה',
-  slogan: 'מהספסל להרכב',
+  business: 'נאמבר וואן',
+  slogan: 'הופכים כישרון ליכולת',
   field: 'אימוני כדורגל אישיים וקבוצות טכניקה קטנות לילדים',
   audience: 'הורים לילדים בני 9-13 שמשחקים במחלקת נוער',
   phone: '052-7788120',
@@ -56,11 +56,12 @@ export const BG_PHOTOS = [
 ];
 export const bgSrc = (bg) => (!bg ? null : BG_PHOTOS.find((b) => b.id === bg)?.src || bg);
 
-// From "שם ולוגו": pitch green, navy, yellow.
+// From "שם ולוגו": the logo (two players and a ball) and its colors: navy, red, blue.
 export const BRAND = {
-  primary: '#1f7a4d',
-  accent: '#f2c14e',
-  swatches: ['#1f7a4d', '#f2c14e', '#0f2a44', '#3c9a6a'],
+  logo: 'assets/user/logo-football.png',
+  primary: '#2f346f',
+  accent: '#b73833',
+  swatches: ['#2f346f', '#b73833', '#3f5792', '#1d2150'],
 };
 
 export const SUBDOMAIN = USER.slug;
@@ -131,7 +132,7 @@ export function businessContent() {
   return {
     hero: {
       eyebrow: `${USER.business} · ${USER.fullName}`,
-      title: 'מהספסל להרכב',
+      title: USER.slogan,
       sub: 'אימוני כדורגל אישיים וקבוצות קטנות לילדים בני 9-13 שמשחקים במחלקת נוער. רמת השרון, הרצליה ורעננה.',
       cta: 'לאימון היכרות',
     },

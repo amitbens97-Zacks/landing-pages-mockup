@@ -5,7 +5,7 @@
 // Background photos are shown in grey and tinted with the logo's main color, so any
 // photo fits the brand and white text always reads on it.
 import { html, useState, useEffect, useRef, Icon, cx } from './lib.js';
-import { templateOf, FONT_PAIRS, SECTION_TYPES, USER, PRODUCTS, ALTERNATIVES, pageUrl, bgSrc, g } from './data.js';
+import { templateOf, FONT_PAIRS, SECTION_TYPES, USER, PRODUCTS, ALTERNATIVES, BRAND, pageUrl, bgSrc, g } from './data.js';
 import { startDrag } from './drag.js';
 
 // ---------- colors ----------
@@ -96,7 +96,12 @@ function T({ x, path, tag = 'span', class: cls = '', style, multiline, sec }) {
 }
 
 // The user's logo (from "שם ולוגו"): the mark in the brand colors and the name.
+// A user with an uploaded logo (BRAND.logo) gets it on a white tile, so it reads on any color.
 export function LogoMark({ P, A, size = 34 }) {
+  if (BRAND.logo)
+    return html`<span class="grid shrink-0 place-items-center bg-white shadow-sm" style=${{ width: size, height: size, borderRadius: size * 0.28 }} aria-hidden="true">
+      <img src=${BRAND.logo} alt="" style=${{ width: '80%', height: '80%', objectFit: 'contain' }} />
+    </span>`;
   return html`<svg width=${size} height=${size} viewBox="0 0 40 40" aria-hidden="true" class="shrink-0">
     <rect x="1" y="1" width="38" height="38" rx="11" fill=${P} />
     <rect x="9" y="22" width="5" height="9" rx="2" fill="#fff" opacity=".75" />
